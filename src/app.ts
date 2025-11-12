@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./config/loadEnv";
 import express, { NextFunction, Request, Response } from "express";
 import ordersRouter from "./routes/orders";
 
