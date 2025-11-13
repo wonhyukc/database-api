@@ -1,12 +1,12 @@
-# PostgreSQL Orders API
+# MSSQL Orders API
 
-Northwind `orders` 테이블의 데이터를 조회하는 TypeScript 기반 Express API입니다. PostgreSQL과 연결하여 전체 주문 조회, 주문 번호별 조회, 주문 일자별 조회 기능을 제공합니다.
+Northwind `orders` 테이블의 데이터를 조회하는 TypeScript 기반 Express API입니다. Microsoft SQL Server(MSSQL)와 연결하여 전체 주문 조회, 주문 번호별 조회, 주문 일자별 조회 기능을 제공합니다.
 
 ## 사전 준비
 
 - Node.js 18 이상
-- pnpm 8 이상
-- PostgreSQL (Northwind 데이터베이스 및 `public.orders` 테이블)
+- pnpm 8 이상 (또는 npm)
+- Microsoft SQL Server (Northwind 데이터베이스 및 `dbo.orders` 테이블)
 
 ## 설치
 
@@ -20,7 +20,7 @@ pnpm install
 
 ```
 DB_HOST=localhost
-DB_PORT=5432
+DB_PORT=1433
 DB_NAME=northwind
 DB_USER=your_username
 DB_PASSWORD=your_password
@@ -87,9 +87,9 @@ pnpm start
 
 ## 개발 참고
 
-- `src/config/database.ts`에서 PostgreSQL 연결 풀을 생성하고 공유합니다.
-- `src/controllers/ordersController.ts`에 비즈니스 로직이 정의되어 있습니다.
+- `src/config/database.ts`에서 MSSQL `ConnectionPool`을 초기화하고 재사용합니다.
+- `src/controllers/ordersController.ts`에서 `mssql` Request를 활용하여 파라미터 바인딩 및 쿼리를 수행합니다.
 - `src/routes/orders.ts`에서 엔드포인트 라우팅을 설정합니다.
-- `src/app.ts`는 Express 애플리케이션의 진입점입니다.
+- `src/app.ts`는 Express 애플리케이션의 진입점이며 홈 화면에서 API 샘플을 확인할 수 있습니다.
 
 

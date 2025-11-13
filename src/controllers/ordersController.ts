@@ -1,12 +1,47 @@
 import { Request, Response, NextFunction } from "express";
-import pool from "../config/database";
+import sql, { executeQuery } from "../config/database";
 
-const ORDERS_TABLE = "public.orders";
+type OrderRecord = {
+  order_id: number;
+  customer_id: string | null;
+  employee_id: number | null;
+  order_date: Date | null;
+  required_date: Date | null;
+  shipped_date: Date | null;
+  ship_via: number | null;
+  freight: number | null;
+  ship_name: string | null;
+  ship_address: string | null;
+  ship_city: string | null;
+  ship_region: string | null;
+  ship_postal_code: string | null;
+  ship_country: string | null;
+};
+
+const ORDERS_TABLE = "dbo.Orders";
+const ORDER_SELECT_COLUMNS = `
+  OrderID AS order_id,
+  CustomerID AS customer_id,
+  EmployeeID AS employee_id,
+  OrderDate AS order_date,
+  RequiredDate AS required_date,
+  ShippedDate AS shipped_date,
+  ShipVia AS ship_via,
+  Freight AS freight,
+  ShipName AS ship_name,
+  ShipAddress AS ship_address,
+  ShipCity AS ship_city,
+  ShipRegion AS ship_region,
+  ShipPostalCode AS ship_postal_code,
+  ShipCountry AS ship_country
+`;
 
 export const getOrdersAll = async (_req: Request, res: Response, next: NextFunction) => {
   try {
-    const { rows } = await pool.query(`SELECT * FROM ${ORDERS_TABLE} ORDER BY order_id ASC`);
-    res.json(rows);
+    const result = await executeQuery<OrderRecord>(
+      `SELECT ${ORDER_SELECT_COLUMNS} FROM ${ORDERS_TABLE} ORDER BY OrderID ASC`
+    );
+    res.json(result.recordset);
   } catch (error) {
     next(error);
   }
@@ -28,14 +63,19 @@ export const getOrdersByOrderId = async (req: Request, res: Response, next: Next
   }
 
   try {
-    const { rows } = await pool.query(`SELECT * FROM ${ORDERS_TABLE} WHERE order_id = $1`, [orderId]);
+    const result = await executeQuery<OrderRecord>(
+      `SELECT ${ORDER_SELECT_COLUMNS}
+       FROM ${ORDERS_TABLE}
+       WHERE OrderID = @orderId`,
+      (request) => request.input("orderId", sql.Int, orderId)
+    );
 
-    if (rows.length === 0) {
+    if (result.recordset.length === 0) {
       res.status(404).json({ message: `Order with order_id ${orderId} not found.` });
       return;
     }
 
-    res.json(rows[0]);
+    res.json(result.recordset[0]);
   } catch (error) {
     next(error);
   }
@@ -55,17 +95,20 @@ export const getOrdersByOrderDate = async (req: Request, res: Response, next: Ne
   }
 
   try {
-    const { rows } = await pool.query(
-      `SELECT * FROM ${ORDERS_TABLE} WHERE order_date = $1 ORDER BY order_id ASC`,
-      [orderDate]
+    const result = await executeQuery<OrderRecord>(
+      `SELECT ${ORDER_SELECT_COLUMNS}
+       FROM ${ORDERS_TABLE}
+       WHERE CAST(OrderDate AS DATE) = @orderDate
+       ORDER BY OrderID ASC`,
+      (request) => request.input("orderDate", sql.Date, orderDate)
     );
 
-    if (rows.length === 0) {
+    if (result.recordset.length === 0) {
       res.status(404).json({ message: `No orders found for order_date ${orderDate}.` });
       return;
     }
 
-    res.json(rows);
+    res.json(result.recordset);
   } catch (error) {
     next(error);
   }
