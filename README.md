@@ -16,7 +16,7 @@ pnpm install
 
 ## 환경 변수 설정
 
-프로젝트 루트에 `.env` 파일을 생성하고 아래 예시를 참고하여 값을 설정합니다.
+프로젝트 루트에 `.env.local` 파일을 생성하고 아래 예시를 참고하여 값을 설정합니다.
 
 ```
 DB_HOST=localhost
@@ -27,7 +27,6 @@ DB_PASSWORD=your_password
 PORT=3000
 ```
 
-> `.env.example` 파일에 샘플 값이 포함되어 있습니다.
 
 ## 실행 방법
 
