@@ -48,13 +48,15 @@ pnpm start
 
 모든 엔드포인트의 기본 경로는 `/api` 입니다.
 
+- 브라우저에서 `http://localhost:3000/` 으로 접속하면 아래 API들을 바로 호출해 볼 수 있는 샘플 페이지가 표시됩니다. 각 버튼을 클릭하면 응답을 페이지 내에서 확인할 수 있습니다.
+
 - `GET /api/getOrdersAll`  
   모든 주문 목록을 반환합니다.
 
-- `GET /api/getOrdersByOrderId?order_id=10250`  
+- `GET /api/getOrdersByOrderId?order_id=10248`  
   특정 주문 번호(`order_id`)의 주문 정보를 반환합니다.
 
-- `GET /api/getOrdersByOrderDate?order_date=1996-07-08`  
+- `GET /api/getOrdersByOrderDate?order_date=1996-07-04`  
   특정 날짜(`order_date`, `YYYY-MM-DD` 형식)에 생성된 주문 목록을 반환합니다.
 
 ## 응답 예시
